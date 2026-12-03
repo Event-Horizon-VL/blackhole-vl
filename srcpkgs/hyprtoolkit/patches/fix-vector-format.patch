@@ -1,8 +1,7 @@
 --- a/src/system/Icons.cpp
 +++ b/src/system/Icons.cpp
-@@ -29,3 +29,12 @@ static std::optional<std::string> readFileAsString(const std::string& path) {
- }
--
+@@ -38,2 +38,12 @@ static std::optional<std::string> readFi
+
 +static std::string joinThemeDirs(const std::vector<std::string>& themeDirs) {
 +    std::string result;
 +
@@ -13,10 +12,14 @@
 +    return result;
 +}
 +
- static const std::array<const char*, 4> ICON_THEME_DIRS = {"/usr/share/icons", "/usr/local/share/icons", "~/.icons", "~/.local/share/icons"};
-@@ -102 +112 @@ static std::optional<std::vector<std::string>> findAnyTheme() {
+ static std::vector<std::string> getXDGIconThemeDirsFromEnv() {
+@@ -122,3 +132,3 @@ static std::optional<std::vector<std::st
+             if (themeDir && !themeDir->empty()) {
 -                g_logger->log(HT_LOG_TRACE, "CSystemIconFactory: Found {} as default fallback", themeDir.value());
 +                g_logger->log(HT_LOG_TRACE, "CSystemIconFactory: Found {} as default fallback", joinThemeDirs(*themeDir));
-@@ -217 +227 @@ void CSystemIconFactory::parseTheme(const std::string& themeDir) {
+                 return themeDir;
+@@ -242,3 +252,3 @@ void CSystemIconFactory::parseTheme(cons
+             if (inheritTheme) {
 -                g_logger->log(HT_LOG_TRACE, "CSystemIconFactory: parsing inherited theme {}", *inheritTheme);
 +                g_logger->log(HT_LOG_TRACE, "CSystemIconFactory: parsing inherited theme {}", joinThemeDirs(*inheritTheme));
+                 parseThemes(*inheritTheme);
