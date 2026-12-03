@@ -1,6 +1,6 @@
 # Template file for 'hyprutils'
 pkgname=hyprutils
-version=0.14.1
+version=0.14.4
 revision=1
 build_style=cmake
 configure_args="-DBUILD_TESTING=OFF"
@@ -11,7 +11,7 @@ maintainer="Nizarjh <chel773@tutamail.com>"
 license="BSD-3-Clause"
 homepage="https://github.com/hyprwm/hyprutils"
 distfiles="https://github.com/hyprwm/hyprutils/archive/refs/tags/v${version}.tar.gz"
-checksum=e8cfb093d8124de1e63d3635b7d749758d0919c2e1b3ce44462ef7ab003060c4
+checksum=f8097938eee51ef82db73ff884f5b0780c251ef1a3c3ea28da0c19d2408013db
 
 post_install() {
 	vlicense LICENSE
