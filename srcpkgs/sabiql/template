@@ -1,6 +1,6 @@
 # Template file for 'sabiql'
 pkgname=sabiql
-version=3.0.1
+version=3.2.0
 revision=1
 build_style=cargo
 checkdepends="sqlite"
@@ -10,7 +10,7 @@ license="MIT"
 homepage="https://github.com/riii111/sabiql/"
 changelog="https://github.com/riii111/sabiql/releases"
 distfiles="https://github.com/riii111/sabiql/archive/v${version}.tar.gz"
-checksum=745738d629b618f7f02190c176a89cebec29bfd3dd3877ebc12cda5223e8672d
+checksum=58ba2cce99506d23ca9030c596a3e0329a1b472bdc4929657330c6539aa2ff13
 
 post_install() {
 	vlicense LICENSE
