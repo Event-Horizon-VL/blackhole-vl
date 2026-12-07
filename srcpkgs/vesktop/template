@@ -1,6 +1,6 @@
 # Template file for 'vesktop'
 pkgname=vesktop
-version=1.6.7
+version=1.7.2
 revision=1
 archs="x86_64"
 hostmakedepends="nodejs pnpm"
@@ -10,7 +10,7 @@ maintainer="Nizarjh <chel773@tutamail.com>"
 license="GPL-3.0-only"
 homepage="https://github.com/Vencord/Vesktop"
 distfiles="https://github.com/Vencord/Vesktop/archive/v${version}.tar.gz"
-checksum=8c0dbd65e85f46797bc89591a92f8677e2565ea51cd96f661f1dd5da74c819d1
+checksum=48f38100d7135626d880be366c126f26f9cfa81d3c266209c87d7f4de791ba66
 nostrip=yes
 do_build() {
 	pnpm i --frozen-lockfile
