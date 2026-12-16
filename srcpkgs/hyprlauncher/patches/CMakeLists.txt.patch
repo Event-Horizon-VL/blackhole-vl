@@ -1,0 +1,6 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -91,2 +91,3 @@ hyprprotocolServer(protocols hyprlaunche
+ target_include_directories(hyprlauncher PRIVATE "./protocols")
++target_include_directories(hyprlauncher PRIVATE PkgConfig::deps)
+ 
