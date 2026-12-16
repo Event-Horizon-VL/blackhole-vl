@@ -1,0 +1,7 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -68,2 +68,4 @@ add_executable(hyprsysteminfo ${SRCFILES
+
++target_include_directories(hyprsysteminfo PRIVATE PkgConfig::deps)
++
+ target_link_libraries(hyprsysteminfo PkgConfig::deps)
