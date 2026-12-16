@@ -1,11 +1,12 @@
 # Template file for 'hyprshutdown'
 pkgname=hyprshutdown
 version=0.1.1
-revision=2
+revision=3
 build_style=cmake
 hostmakedepends="pkgconf"
 makedepends="hyprtoolkit hyprutils cairo-devel glaze libdrm-devel
-	libxkbcommon-devel pango-devel pixman-devel"
+	libxkbcommon-devel pango-devel pixman-devel wayland-devel wayland-protocols
+	libglvnd-devel libgbm-devel iniparser-devel abseil-cpp-devel"
 short_desc="Graceful shutdown/logout utility for Hyprland"
 maintainer="Nizarjh <chel773@tutamail.com>"
 license="BSD-3-Clause"

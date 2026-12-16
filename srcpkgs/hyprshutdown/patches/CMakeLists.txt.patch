@@ -1,0 +1,7 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -67,2 +67,4 @@ add_executable(hyprshutdown ${SRCFILES})
+
++target_include_directories(hyprshutdown PRIVATE PkgConfig::deps)
++
+ target_link_libraries(hyprshutdown PkgConfig::deps glaze::glaze)
