@@ -1,8 +1,14 @@
 # Template file for 'diskwatch'
 pkgname=diskwatch
-version=0.5.8
+version=0.7.3
 revision=1
 build_style=cargo
+# Filesystem mount tests require privileges unavailable in XBPS builds
+make_check_args="-- --skip a_cancelled_transfer_rolls_back_the_published_roots \
+ --skip a_cancelled_fallback_install_abandons_the_watcher_it_was_building \
+ --skip a_cancelled_install_releases_the_watches_it_already_made \
+ --skip a_cancelled_walk_stops_before_the_next_directory \
+ --skip a_publication_racing_drop_leaves_no_stale_state"
 hostmakedepends="pkg-config nasm"
 depends="smartmontools"
 short_desc="Single-host, read-only disk diagnostics TUI"
@@ -10,7 +16,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://www.netwatchlabs.com"
 distfiles="https://github.com/matthart1983/diskwatch/archive/refs/tags/v${version}.tar.gz"
-checksum=4768e2d8cd86c470f93e152bb262116c75b6316c4b19fa963a4c19888bf18c73
+checksum=a83bfb30ef6552dd72068a4740ee41f97453a91d8ce6c5b6fd2f86a78e0cf472
 
 post_install() {
 	vdoc README.md
