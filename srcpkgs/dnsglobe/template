@@ -1,6 +1,6 @@
 # Template file for 'dnsglobe'
 pkgname=dnsglobe
-version=0.4.0
+version=0.5.1
 revision=1
 build_style=cargo
 short_desc="Global DNS propagation checker TUI"
@@ -8,7 +8,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/514-labs/dnsglobe"
 distfiles="https://github.com/514-labs/dnsglobe/archive/refs/tags/v${version}.tar.gz"
-checksum=7e63f170acc2af62923de0c368b3c7d95ef9851b81f5b53c82bd529595def523
+checksum=07702c476d0c959cc4a925809aab021dd6706333c8c4e807b4a8eec86e0e5d41
 
 post_install() {
 	vlicense LICENSE
