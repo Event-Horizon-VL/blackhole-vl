@@ -1,6 +1,6 @@
 # Template file for 'flyline'
 pkgname=flyline
-version=1.9.0
+version=1.11.0
 revision=1
 build_style=cargo
 depends="bash"
@@ -9,7 +9,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT OR GPL-3.0-only"
 homepage="https://github.com/HalFrgrd/flyline"
 distfiles="https://github.com/HalFrgrd/flyline/archive/refs/tags/v${version}.tar.gz"
-checksum=7d0af846bbfaa48f4ebe3c78f24135f3a6298990cd98903c39601be89e510b71
+checksum=c805d6227252d51e1863a9901a34f6b6b157b243cc0ca18651da11aa13f1da7b
 # Upstream check suite includes docker integration tests, which
 # cannot run inside the xbps-src build sandbox.
 make_check=no
