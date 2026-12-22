@@ -1,8 +1,11 @@
 # Template file for 'sniffnet'
 pkgname=sniffnet
-version=1.5.1
+version=1.6.0
 revision=1
 build_style=cargo
+# Loopback latency tests require network access unavailable in restricted XBPS builds
+make_check_args="-- --skip test_measures_ipv4_loopback_latency \
+ --skip test_measures_ipv6_loopback_latency"
 hostmakedepends="pkg-config"
 makedepends="libpcap-devel alsa-lib-devel fontconfig-devel gtk+3-devel"
 depends="fontconfig zenity freetype"
@@ -12,7 +15,7 @@ license="MIT OR Apache-2.0"
 homepage="https://github.com/GyulyVGC/sniffnet"
 changelog="https://raw.githubusercontent.com/GyulyVGC/sniffnet/refs/heads/main/CHANGELOG.md"
 distfiles="https://github.com/GyulyVGC/sniffnet/archive/refs/tags/v${version}.tar.gz"
-checksum=20a5ce502119be22251dd119e41a2bc069454ac1f2c553caccbace6912487180
+checksum=11774fc726862325e025b0e6c6b337671eacc1305783e8da41adc9e3ea895638
 
 post_install() {
 	vinstall README.md 644 usr/share/doc/sniffnet
