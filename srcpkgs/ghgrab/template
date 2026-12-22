@@ -1,6 +1,6 @@
 # Template file for 'ghgrab'
 pkgname=ghgrab
-version=2.1.0
+version=2.3.1
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config"
@@ -10,7 +10,7 @@ license="MIT"
 homepage="https://github.com/abhixdd/ghgrab"
 changelog="https://github.com/abhixdd/ghgrab/releases"
 distfiles="https://github.com/abhixdd/ghgrab/archive/refs/tags/v${version}.tar.gz"
-checksum=5a3609954a847f845bac4a6a614dd439f9adc42e9c086d21a328c36cb935b314
+checksum=1efbe3553a29a2c62d71b0a1eee18937ae2beb80f9313426bfe1a152064ff5a7
 
 post_install() {
 	vlicense LICENSE
