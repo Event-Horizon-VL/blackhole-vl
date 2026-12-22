@@ -1,6 +1,6 @@
 # Template file for 'ytsub'
 pkgname=ytsub
-version=0.10.0
+version=0.11.1
 revision=1
 build_style=cargo
 makedepends="sqlite-devel"
@@ -10,7 +10,7 @@ license="GPL-3.0-or-later"
 homepage="https://github.com/sarowish/ytsub"
 changelog="https://raw.githubusercontent.com/sarowish/ytsub/refs/heads/master/CHANGELOG.md"
 distfiles="https://github.com/sarowish/ytsub/archive/refs/tags/v${version}.tar.gz"
-checksum=f6583bd0befccebdf05625414af3c114417e297483f7b2dd186d50e1fb844ec8
+checksum=056675a22d2d199ed2a96002f48b7567c7a5b3ee4d24e2cd999e646258e5c7ef
 
 post_install() {
 	vdoc "${FILESDIR}/README.voidlinux"
