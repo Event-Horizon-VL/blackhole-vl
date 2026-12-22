@@ -1,19 +1,19 @@
 # Template file for 'tide-island'
 pkgname=tide-island
-version=1.0.39
+version=1.0.53
 revision=1
 build_style=cmake
 build_helper=qemu
 hostmakedepends="ninja pkg-config dbus qt6-base qt6-tools qt6-declarative-host-tools"
 makedepends="qt6-base-private-devel qt6-declarative-devel qt6-wayland-devel qt6-connectivity-devel
- qt6-svg-devel pipewire-devel wireplumber-devel eudev-libudev-devel"
+ qt6-svg-devel qt6-websockets-devel pipewire-devel wireplumber-devel eudev-libudev-devel"
 depends="quickshell dbus brightnessctl upower bluez libpulseaudio"
 short_desc="Dynamic island for Hyprland and Niri using Quickshell"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/enhaoswen/Tide-island"
 distfiles="https://github.com/enhaoswen/Tide-island/archive/refs/tags/${version}.tar.gz"
-checksum=ec4988e844d27007c117d8ab134174b95551b74e59301420b41da66c02a59b24
+checksum=c0ba31f07800994037830ac73e26df6761283ba912c8ca0e6f76bdddc117339d
 
 post_install() {
 	mv ${DESTDIR}/usr/share/tide-island/bin/lyricsmpris ${DESTDIR}/usr/bin/
