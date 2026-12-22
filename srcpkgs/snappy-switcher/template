@@ -1,0 +1,35 @@
+# Template file for 'snappy-switcher'
+pkgname=snappy-switcher
+version=4.5.0
+revision=1
+build_style=gnu-makefile
+make_build_args="PREFIX=/usr"
+hostmakedepends="pkg-config"
+makedepends="wayland-devel cairo-devel pango-devel libxkbcommon-devel
+ librsvg-devel wayland-protocols json-c-devel glib-devel"
+short_desc="Fast, animated Alt+Tab window switcher for wayland compositors"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-only"
+homepage="https://github.com/OpalAayan/snappy-switcher"
+distfiles="https://github.com/OpalAayan/snappy-switcher/archive/refs/tags/v${version}.tar.gz"
+checksum=56d3db8a39b80501d42077c2240105a2032f151f7ff4d628f60212ab4ee8258f
+
+pre_build() {
+	vsed -i 's/^CFLAGS =/override CFLAGS +=/' Makefile
+}
+
+do_install() {
+	vbin snappy-switcher
+	vbin scripts/snappy-wrapper.sh snappy-wrapper
+	vbin scripts/install-config.sh snappy-install-config
+
+	vmkdir usr/share/snappy-switcher/themes
+	vcopy themes/*.ini usr/share/snappy-switcher/themes/
+
+	vmkdir etc/xdg/snappy-switcher
+	vcopy config.ini.example etc/xdg/snappy-switcher/config.ini
+
+	vdoc README.md
+	vdoc docs/ARCHITECTURE.md
+	vdoc docs/CONFIGURATION.md
+}
