@@ -1,0 +1,7 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -145,2 +145,4 @@ include(CPack)
+
++target_include_directories(hyprpaper PRIVATE PkgConfig::deps)
++
+ target_link_libraries(hyprpaper PkgConfig::deps)

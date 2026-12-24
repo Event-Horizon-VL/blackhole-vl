@@ -1,11 +1,12 @@
 # Template file for 'hyprpaper'
 pkgname=hyprpaper
 version=0.8.4
-revision=2
+revision=3
 build_style=cmake
 hostmakedepends="pkgconf hyprwayland-scanner hyprwire hyprland-protocols wayland-protocols"
 makedepends="cairo-devel file-devel libjpeg-turbo-devel libwebp-devel
- hyprgraphics hyprutils hyprlang hyprtoolkit hyprwire pango-devel wlroots-devel"
+ hyprgraphics hyprutils hyprlang hyprtoolkit hyprwire pango-devel wlroots-devel
+ iniparser-devel abseil-cpp-devel"
 short_desc="Fast wallpaper utility for wlroots compositors with IPC controls"
 maintainer="Nizarjh <chel773@tutamail.com>"
 license="BSD-3-Clause"

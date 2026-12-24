@@ -1,0 +1,7 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -67,2 +67,4 @@ pkg_check_modules(
+
++include_directories(PkgConfig::deps)
++
+ add_subdirectory(utils/dialog)
