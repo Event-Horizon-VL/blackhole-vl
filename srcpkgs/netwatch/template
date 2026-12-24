@@ -1,6 +1,6 @@
 # Template file for 'netwatch'
 pkgname=netwatch
-version=0.32.3
+version=1.0.2
 revision=1
 build_style=cargo
 # procfs polling cannot reliably attribute test TCP connections to processes
@@ -13,7 +13,7 @@ license="MIT"
 homepage="https://www.netwatchlabs.com"
 changelog="https://raw.githubusercontent.com/matthart1983/netwatch/refs/heads/main/CHANGELOG.md"
 distfiles="https://github.com/matthart1983/netwatch/archive/refs/tags/v${version}.tar.gz"
-checksum=f91dfa39c0cf0dd721d5f8ec82bac46666c3ec2be1eb234b00b7524bc58122ba
+checksum=aafff3b8e81433510421ab19d15df308df7c5979d01120d64d3c17eee7cefa25
 
 post_install() {
 	vdoc README.md
