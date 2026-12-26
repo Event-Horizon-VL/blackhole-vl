@@ -1,0 +1,10 @@
+--- a/src/image/Image.cpp
++++ b/src/image/Image.cpp
+@@ -324,7 +324,7 @@ std::expected<std::vector<uint8_t>, std::string> Hyprgraphics::CImage::encode(eI
+     std::vector<uint8_t> result;
+ 
+     const auto           RESULT = (*ENCODER)(VIEW, options, [&result](std::span<const uint8_t> data) {
+-        result.append_range(data);
++        result.insert(result.end(), data.begin(), data.end());
+         return true;
+     });
