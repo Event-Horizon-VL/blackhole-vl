@@ -1,7 +1,7 @@
 # Template file for 'aquamarine'
 pkgname=aquamarine
-version=0.15.0
-revision=3
+version=0.16.0
+revision=1
 build_style=cmake
 hostmakedepends="hyprwayland-scanner pkgconf"
 makedepends="hwids hyprutils libdisplay-info-devel libinput-devel
@@ -12,5 +12,5 @@ license="LGPL-3.0-only"
 homepage="https://github.com/hyprwm/aquamarine"
 changelog="https://github.com/hyprwm/aquamarine/releases"
 distfiles="https://github.com/hyprwm/aquamarine/archive/refs/tags/v${version}.tar.gz"
-checksum=bb5323f58cd2f379cb11c39893336e49980fe2e9fb101745addd87cebde3d13d
+checksum=42339c3096c9de6582c0d71bc86b7e63334a3faf6a2b917d385ad093caf66c3c
 make_check=no # cant run in sandbox
