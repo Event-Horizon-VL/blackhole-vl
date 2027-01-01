@@ -1,21 +1,33 @@
 # Template file for 'hyprtoolkit'
 pkgname=hyprtoolkit
-version=0.5.4
-revision=4
+version=0.9.0
+revision=1
 build_style=cmake
 configure_args="-DDISABLE_TESTS=ON"
 hostmakedepends="hyprwayland-scanner pkgconf"
 makedepends="aquamarine cairo-devel gtest-devel hyprgraphics hyprlang hyprutils
  iniparser-devel libdrm-devel libgbm-devel libglvnd-devel libxkbcommon-devel
- pango-devel pixman-devel wayland-devel wayland-protocols"
+ pango-devel pixman-devel wayland-devel wayland-protocols abseil-cpp-devel"
 short_desc="Modern C++ Wayland-native GUI toolkit"
 maintainer="Nizarjh <chel773@tutamail.com>"
 license="BSD-3-Clause"
-homepage="https://github.com/hyprwm/hyprgraphics"
+homepage="https://github.com/hyprwm/hyprtoolkit"
 distfiles="https://github.com/hyprwm/hyprtoolkit/archive/refs/tags/v${version}.tar.gz"
-checksum=2fb59789f231c1c4e9154ceffc1e7524c0cae154807c0d57e6166806255b570f
+checksum=130da93d136266e3c09fb682883bb401028e8a9482d08adcaaae3ad0ca51d13b
 make_check=no # cant run in sandbox
+
+post_patch() {
+	vsed -i \
+		's/value_or({ 0, 0 })/value_or(Vector2D{ 0, 0 })/' \
+		src/element/rowLayout/RowLayout.cpp \
+		src/element/columnLayout/ColumnLayout.cpp
+}
 
 post_install() {
 	vlicense LICENSE
+	# Special thanks to sofijacom for the original vsed snippet.
+	# Requires.private lists every internal dependency (iniparser, abseil,
+	# wayland-protocols, ...); pkg-config then demands all their -devel
+	# packages from every consumer, though they only matter for static links
+	vsed -i '/^Requires.private:/d' ${DESTDIR}/usr/lib/pkgconfig/hyprtoolkit.pc
 }
